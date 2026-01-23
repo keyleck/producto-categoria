@@ -10,4 +10,5 @@ public interface IUserService {
     void deleteUser(Long id);
     List<User> findAll();
     User update(User user);
+    boolean existsByUsername(String username);
 }

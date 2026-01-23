@@ -58,4 +58,9 @@ public class UserService implements IUserService{
     public User update(User user) {
         return userRepository.save(user);
     }
+
+    @Override
+    public boolean existsByUsername(String username) {
+        return userRepository.existsByUsername(username);
+    }
 }

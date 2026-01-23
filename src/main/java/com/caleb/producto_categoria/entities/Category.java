@@ -1,10 +1,11 @@
 package com.caleb.producto_categoria.entities;
 
 
+import com.caleb.producto_categoria.validation.IsRequired;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
 
 @Entity(name="categories")
 public class Category {
@@ -12,7 +13,11 @@ public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idCategory;
+
     @Column(nullable = false,length = 100)
+//    @NotBlank(message = "{NotBlank.category.nameCategory}")
+    @IsRequired
+    @Size(min=3, max=20, message = "{Size.category.nameCategory}")
     private String nameCategory;
 
     public Category() {

@@ -1,19 +1,24 @@
 package com.caleb.producto_categoria.entities;
 
+import com.caleb.producto_categoria.validation.ExistsByUsername;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity(name="users")
+@Entity
+@Table(name = "users")
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long idUser;
 
-    @Column(nullable = false, length = 100)
+    @Column(nullable = false, length = 100, unique = true)
+    @ExistsByUsername
     private String username;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @Column(nullable = false,length = 100)
     private String password;
 
@@ -25,6 +30,7 @@ public class User {
 
     @Transient
     private boolean admin;
+
     private boolean enable;
 
     @PrePersist
