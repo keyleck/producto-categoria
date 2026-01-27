@@ -1,6 +1,7 @@
 package com.caleb.producto_categoria.controllers;
 
 //import com.caleb.producto_categoria.ProductValidation;
+import com.caleb.producto_categoria.ProductValidation;
 import com.caleb.producto_categoria.entities.Product;
 import com.caleb.producto_categoria.services.IProductService;
 import jakarta.validation.Valid;
@@ -20,12 +21,12 @@ public class ProductController {
     @Autowired
     private IProductService serviceProduct;
 
-//    @Autowired
-//    private ProductValidation productValidation;
+    @Autowired
+    private ProductValidation productValidation;
 
     @PostMapping("/create")
     public ResponseEntity<?> create(@Valid @RequestBody Product product, BindingResult result){
-//        productValidation.validate(product,result);
+        productValidation.validate(product,result);
         if(result.hasFieldErrors()){
            return validation(result);
         }

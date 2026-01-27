@@ -12,7 +12,7 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.FIELD)
 public @interface ExistsByUsername {
-    String message() default "{username already exists}";
+    String message() default  " already exists in db";
 
     Class<?>[] groups() default {};
 
