@@ -2,8 +2,6 @@ package com.caleb.producto_categoria.controllers;
 
 import com.caleb.producto_categoria.entities.User;
 import com.caleb.producto_categoria.services.IUserService;
-import com.caleb.producto_categoria.services.RolService;
-import com.caleb.producto_categoria.services.UserService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -28,11 +26,11 @@ public class UserController {
     }
 
     @PostMapping()
-    public ResponseEntity<?> create(@Valid @RequestBody User user, BindingResult result){
+    public ResponseEntity<?> create( @Valid @RequestBody User user, BindingResult result){
         if (result.hasFieldErrors()) {
             return validation(result);
         }
-        return new ResponseEntity<>(userService.createUser(user), HttpStatus.OK);
+        return ResponseEntity.status(HttpStatus.CREATED).body(userService.createUser(user));
     }
 
     @GetMapping("/exists/{u}")

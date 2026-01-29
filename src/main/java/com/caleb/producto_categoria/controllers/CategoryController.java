@@ -1,11 +1,10 @@
 package com.caleb.producto_categoria.controllers;
 
 import com.caleb.producto_categoria.entities.Category;
-import com.caleb.producto_categoria.services.CategoryService;
+import com.caleb.producto_categoria.services.Impl.CategoryService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 
 import org.springframework.validation.BindingResult;

@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 public class ExistsByUsernameValidation implements ConstraintValidator<ExistsByUsername, String> {
 
     @Autowired
-    IUserService userService;
+    private IUserService userService;
 
     @Override
     public boolean isValid(String s, ConstraintValidatorContext constraintValidatorContext) {

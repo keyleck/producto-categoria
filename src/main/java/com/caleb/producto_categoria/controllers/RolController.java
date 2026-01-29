@@ -1,7 +1,7 @@
 package com.caleb.producto_categoria.controllers;
 
 import com.caleb.producto_categoria.entities.Rol;
-import com.caleb.producto_categoria.services.RolService;
+import com.caleb.producto_categoria.services.Impl.RolService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

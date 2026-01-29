@@ -1,15 +1,15 @@
-package com.caleb.producto_categoria.services;
+package com.caleb.producto_categoria.services.Impl;
 
 import com.caleb.producto_categoria.entities.Category;
 import com.caleb.producto_categoria.repositories.CategoryRepository;
+import com.caleb.producto_categoria.services.ICategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CategoryService implements ICategoryService{
+public class CategoryService implements ICategoryService {
     @Autowired
     private CategoryRepository categoryRepository;
 

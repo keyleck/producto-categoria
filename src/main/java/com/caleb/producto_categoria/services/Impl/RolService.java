@@ -1,7 +1,8 @@
-package com.caleb.producto_categoria.services;
+package com.caleb.producto_categoria.services.Impl;
 
 import com.caleb.producto_categoria.entities.Rol;
 import com.caleb.producto_categoria.repositories.RolRepository;
+import com.caleb.producto_categoria.services.IRolService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -9,7 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Service
-public class RolService implements IRolService{
+public class RolService implements IRolService {
     @Autowired
     private RolRepository rolRepository;
 

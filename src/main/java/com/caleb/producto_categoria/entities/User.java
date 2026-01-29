@@ -3,6 +3,7 @@ package com.caleb.producto_categoria.entities;
 import com.caleb.producto_categoria.validation.ExistsByUsername;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,6 +18,7 @@ public class User {
 
     @Column(nullable = false, length = 100, unique = true)
     @ExistsByUsername
+    @NotBlank
     private String username;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
